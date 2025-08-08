@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fórmulas Panadería & Pastelería</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8f8f8;
+        margin: 0;
+        padding: 0;
+    }
+    header {
+        background: #ff9800;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        font-size: 1.4em;
+        font-weight: bold;
+    }
+    .container {
+        padding: 15px;
+        max-width: 600px;
+        margin: auto;
+    }
+    .category {
+        background: white;
+        margin-bottom: 10px;
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    h2 {
+        margin: 0 0 10px 0;
+        font-size: 1.2em;
+        color: #333;
+    }
+    button {
+        background: #ff9800;
+        color: white;
+        border: none;
+        padding: 8px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+    button:hover {
+        background: #e68a00;
+    }
+    input, select {
+        padding: 5px;
+        margin: 5px 0;
+        width: 100%;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+    }
+    .recipe {
+        padding: 5px 0;
+        border-bottom: 1px solid #eee;
+    }
+</style>
+</head>
+<body>
+<header>📋 Fórmulas Panadería & Pastelería</header>
+<div class="container">
+
+    <div class="category">
+        <h2>Panadería</h2>
+        <div class="recipe">Pan francés - Harina 100%, Agua 60%, Sal 2%, Levadura 1%</div>
+        <div class="recipe">Baguette - Harina 100%, Agua 70%, Sal 2%, Levadura 0.5%</div>
+    </div>
+
+    <div class="category">
+        <h2>Pastelería</h2>
+        <div class="recipe">Bizcocho vainilla - Harina 100%, Azúcar 100%, Huevos 100%, Mantequilla 50%</div>
+        <div class="recipe">Brownie - Harina 100%, Chocolate 150%, Azúcar 120%, Mantequilla 80%</div>
+    </div>
+
+    <div class="category">
+        <h2>Masas laminadas</h2>
+        <div class="recipe">Croissant - Harina 100%, Agua 55%, Azúcar 10%, Sal 2%, Levadura 4%, Mantequilla 25%</div>
+    </div>
+
+    <div class="category">
+        <h2>Agregar receta</h2>
+        <input type="text" id="nombre" placeholder="Nombre de la receta">
+        <textarea id="formula" placeholder="Fórmula (ej: Harina 100%, Agua 60%, Sal 2%)"></textarea>
+        <select id="categoria">
+            <option value="Panadería">Panadería</option>
+            <option value="Pastelería">Pastelería</option>
+            <option value="Masas laminadas">Masas laminadas</option>
+        </select>
+        <button onclick="agregarReceta()">Guardar receta</button>
+    </div>
+
+</div>
+
+<script>
+    // Guardar y cargar recetas del almacenamiento local
+    document.addEventListener("DOMContentLoaded", cargarRecetas);
+
+    function cargarRecetas() {
+        let recetas = JSON.parse(localStorage.getItem("recetas")) || [];
+        recetas.forEach(r => mostrarReceta(r.nombre, r.formula, r.categoria));
+    }
+
+    function agregarReceta() {
+        let nombre = document.getElementById("nombre").value;
+        let formula = document.getElementById("formula").value;
+        let categoria = document.getElementById("categoria").value;
+
+        if (!nombre || !formula) {
+            alert("Por favor completa todos los campos");
+            return;
+        }
+
+        mostrarReceta(nombre, formula, categoria);
+
+        let recetas = JSON.parse(localStorage.getItem("recetas")) || [];
+        recetas.push({ nombre, formula, categoria });
+        localStorage.setItem("recetas", JSON.stringify(recetas));
+
+        document.getElementById("nombre").value = "";
+        document.getElementById("formula").value = "";
+    }
+
+    function mostrarReceta(nombre, formula, categoria) {
+        let categorias = document.querySelectorAll(".category");
+        categorias.forEach(cat => {
+            if (cat.querySelector("h2").textContent === categoria) {
+                let div = document.createElement("div");
+                div.className = "recipe";
+                div.textContent = `${nombre} - ${formula}`;
+                cat.appendChild(div);
+            }
+        });
+    }
+</script>
+</body>
+</html>
